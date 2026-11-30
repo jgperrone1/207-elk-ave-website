@@ -1823,8 +1823,10 @@ textarea {
   top: 10px;
   left: 10px;
   z-index: 2;
+  max-width: calc(100% - 20px);
   font-size: 0.68rem;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;

@@ -193,12 +193,12 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
 
     def _render_gallery_card(g: GalleryAsset) -> str:
         type_class = "conceptual" if g.is_conceptual else "actual"
-        type_label = "Conceptual Renovation" if g.is_conceptual else "Actual Photo"
+        type_label = g.badge_label or ("Conceptual Renovation" if g.is_conceptual else "Actual Photo")
         return f"""
         <article class="gallery-item" data-gallery-item="{_esc(g.id)}" data-item-category="{_esc(g.category)}" data-item-type="{type_class}">
           <div class="gallery-thumb">
             <span class="gallery-card-badge gallery-card-badge--{type_class}">
-              {type_label}
+              {_esc(type_label)}
             </span>
             <img src="{_esc(_asset(g.image_path))}" alt="{_esc(g.title)}" loading="lazy" />
           </div>
