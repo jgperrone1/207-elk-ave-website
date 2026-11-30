@@ -826,15 +826,6 @@ def build_property_listing() -> PropertyListing:
             is_conceptual=True,
         ),
         GalleryAsset(
-            id="gal-exec-office-furnished",
-            title="Executive Office Suite",
-            caption="Private executive office suite at 207 Elk Ave S featuring rich hardwood cabinetry, executive workstation desk, natural daylight window, and quiet administrative ambiance (shown furnished for illustration; furnishings not included).",
-            category="Executive & Administrative",
-            image_path="assets/images/executive-office-furnished.jpg",
-            provenance=Provenance(SOURCE_PDF, (10, 13), "Actual property interior photograph."),
-            is_conceptual=False,
-        ),
-        GalleryAsset(
             id="gal-admin-office",
             title="Business & Intake Office Suite",
             caption="Multi-workstation administrative and patient billing office with pass-through window.",
@@ -868,6 +859,15 @@ def build_property_listing() -> PropertyListing:
             category="Floorplans & Surveys",
             image_path="assets/images/survey-two-tracts.png",
             provenance=Provenance(SOURCE_PDF, (15,), "Page 15 2-Tract Survey."),
+            is_conceptual=False,
+        ),
+        GalleryAsset(
+            id="gal-exec-office-furnished",
+            title="Executive Office Suite",
+            caption="Updated carpeting, furnishings optional, executive workstation desk, natural daylight window, and Custom Hammary Hardwood Executive Armoire. Elevate your daily workspace with an optional, turnkey executive furnishing package anchored by a stately Hammary solid hardwood and select veneer armoire. Featuring rich, warm cherry tones and stepped crown molding, this piece brings timeless executive presence and functional versatility to your private office.",
+            category="Executive & Administrative",
+            image_path="assets/images/executive-office-furnished.jpg",
+            provenance=Provenance(SOURCE_PDF, (10, 13), "Actual property interior photograph."),
             is_conceptual=False,
         ),
     )
