@@ -143,6 +143,7 @@ class GalleryAsset:
     image_path: str
     provenance: Provenance
     is_conceptual: bool = False
+    badge_label: str | None = None
 
 
 @dataclass(frozen=True)

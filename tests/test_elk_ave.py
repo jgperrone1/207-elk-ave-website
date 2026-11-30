@@ -85,10 +85,12 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         # Disclosures verification
         self.assertIn('id="disclosures"', html_output)
         self.assertIn("nav-disclosure-link", html_output)
-        self.assertIn("Owner-Principal &amp; License Disclosure", html_output)
+        self.assertIn("Real Estate Licensing &amp; Ownership Disclosure", html_output)
         self.assertIn("SL3651002", html_output)
         self.assertIn("207 ELK LLC", html_output)
+        self.assertIn("T.C.A. § 62-13-104", html_output)
         self.assertNotIn("RealtyMark Solutions", html_output)
+        self.assertIn("Shazia (Shaz) Perrone", html_output)
         self.assertIn("Conceptual Renderings Disclaimer", html_output)
         self.assertIn("Approximate Measurements &amp; Errors/Omissions", html_output)
         self.assertIn("As-Is Clinical Infrastructure &amp; Tenant Compliance", html_output)
@@ -121,6 +123,26 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
             "oral surgery",
             "Incentive & Grant Navigation Support",
             "Healthcare Heritage, Incentives & Long-Term Ownership Partnership",
+            "3-County Catchment Area",
+            "across all six property zones",
+            "Executive & Education",
+            "zero-step ground entries",
+            "and adjacent parcels",
+            "Full ADA passenger elevator",
+            "CME seminars",
+            "without broker friction",
+            "(973) 271-5324",
+            "Egress Doors",
+            '"provenance"',
+            "Second-Generation",
+            "second-generation",
+            "High-Volume",
+            "high-volume",
+            "Minimal Trenching",
+            "7 Exterior Doors",
+            "7 ground-floor entry/exit doors",
+            "in days rather than months",
+            "Immediate Finish Customization",
         )
         for phrase in scrubbed_phrases:
             self.assertNotIn(
@@ -135,17 +157,36 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("recognition and familiarity by the community", html_output)
         self.assertIn("hero-coming-soon-bubble", html_output)
         self.assertIn("Coming Soon!", html_output)
-        self.assertIn("Turnkey Clinical Office Space for Lease</span>", html_output)
+        self.assertIn("Clinical Office Space for Lease</span>", html_output)
         self.assertNotIn("Turnkey Clinical Office Space for Lease.", html_output)
         self.assertIn("Downtown Fayetteville, TN", html_output)
         self.assertIn("Healthcare Heritage &amp; Ownership Partnership", html_output)
         self.assertIn("Assistance Seeking Local Incentives", html_output)
-        self.assertIn("Minimal Trenching", html_output)
+        self.assertIn("Intact Infrastructure", html_output)
+        self.assertIn("hero-address-bar", html_output)
+        self.assertIn("Geographic Core for a Multi-County Regional Catchment", html_output)
+        self.assertIn("across five key property zones", html_output)
+        self.assertIn("Exam &amp; Procedure Suites", html_output)
+        self.assertIn("2nd Floor Conference &amp; Lounge", html_output)
+        self.assertIn("Executive &amp; Administrative", html_output)
+        self.assertIn(
+            "https://jgperrone1.github.io/207-elk-ave-website/src/elk_ave/static/assets/images/exterior_wellness_no_cafe.png",
+            html_output,
+        )
+        self.assertIn("Total Above-Grade Gross Building Area", html_output)
+        self.assertIn("https://www.google.com/maps/search/?api=1", html_output)
+        self.assertIn("(conceptual rendering)", html_output)
+        self.assertIn("Downtown Medical Campus (C-1)", html_output)
+        self.assertIn("35+ Plumbed Clinical Rooms Ready for Streamlined Finish Customization", html_output)
+        self.assertEqual(len(self.listing.metrics), 6)
 
         # Gallery verification
         self.assertIn("Specialty Procedure &amp; Dermatology Suite", html_output)
         self.assertIn("not actual existing condition", html_output)
-        self.assertIn("Luxuriously Furnished Executive Office Suite", html_output)
+        self.assertIn("Executive Office Suite", html_output)
+        self.assertIn("custom Hammary solid hardwood armoire", html_output)
+        self.assertIn("Previously empty office, actual renovated photo with furnishings", html_output)
+        self.assertNotIn("this piece", html_output)
         self.assertIn("executive-office-furnished.jpg", html_output)
         self.assertIn("gallery-card-badge--conceptual", html_output)
         self.assertIn("gallery-card-badge--actual", html_output)
