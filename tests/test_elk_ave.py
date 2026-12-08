@@ -165,9 +165,8 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("Intact Infrastructure", html_output)
         self.assertIn("hero-address-bar", html_output)
         self.assertIn("Geographic Core for a Multi-County Regional Catchment", html_output)
-        self.assertIn("across five key property zones", html_output)
-        self.assertIn("Exam &amp; Procedure Suites", html_output)
-        self.assertIn("2nd Floor Conference &amp; Lounge", html_output)
+        self.assertNotIn('id="transformations"', html_output)
+        self.assertNotIn('href="#transformations"', html_output)
         self.assertIn("Executive &amp; Administrative", html_output)
         self.assertIn(
             "https://jgperrone1.github.io/207-elk-ave-website/src/elk_ave/static/assets/images/exterior_wellness_no_cafe.png",

@@ -295,7 +295,6 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
           <li><a href="#overview">Overview</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#specialties">Specialties</a></li>
-          <li><a href="#transformations">Renovations</a></li>
           <li><a href="#floorplans">Floorplans</a></li>
           <li><a href="#advantages">Advantages</a></li>
           <li><a href="#location">Parking</a></li>
@@ -558,71 +557,6 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
               <div class="infra-tags" id="arch-infra-tags">
                 {first_arch_infra}
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Before / After Transformation Studio -->
-    <section id="transformations" class="section section--dark">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Renovation Concepts</span>
-          <h2 class="section-title">Before &amp; After Architectural Concepts</h2>
-          <p class="section-subtitle">
-            Drag the interactive split-screen slider across five key property zones to see how cosmetic
-            millwork, lighting, and flooring upgrades transform the intact clinical footprint.
-          </p>
-        </div>
-
-        <div class="studio-tabs" role="tablist" aria-label="Transformation Spaces">
-          {studio_tabs_html}
-        </div>
-
-        <div class="studio-layout">
-          <div class="comparison-viewer">
-            <span class="comparison-badge comparison-badge--before" id="studio-before-badge">
-              {_esc(first_tr.before_label)}
-            </span>
-            <span class="comparison-badge comparison-badge--after" id="studio-after-badge">
-              {_esc(first_tr.after_label)}
-            </span>
-
-            <div class="comparison-layer comparison-after">
-              <img id="studio-after-img" src="{_esc(_asset(first_tr.after_image))}" alt="{_esc(first_tr.after_label)}" />
-            </div>
-            <div class="comparison-layer comparison-before" id="studio-before-layer">
-              <img id="studio-before-img" src="{_esc(_asset(first_tr.before_image))}" alt="{_esc(first_tr.before_label)}" />
-            </div>
-
-            <div class="comparison-handle" id="studio-handle">
-              <div class="comparison-knob">↔</div>
-            </div>
-
-            <input
-              type="range"
-              id="studio-range"
-              class="comparison-range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Before and after image comparison slider"
-            />
-          </div>
-
-          <div class="studio-details">
-            <div class="studio-subtitle" id="studio-subtitle">{_esc(first_tr.subtitle)}</div>
-            <h3 class="studio-title" id="studio-title">{_esc(first_tr.title)}</h3>
-            <p class="studio-desc" id="studio-desc">{_esc(first_tr.description)}</p>
-            <div class="studio-clinical-box" id="studio-clinical">
-              {_esc(first_tr.clinical_value)}
-            </div>
-            <div class="studio-preset-row">
-              <button type="button" class="studio-tab" data-slider-pos="100">Show Existing (100%)</button>
-              <button type="button" class="studio-tab" data-slider-pos="50">50/50 Split</button>
-              <button type="button" class="studio-tab" data-slider-pos="0">Show Renovated (100%)</button>
-              <button type="button" class="studio-tab" id="studio-alt-btn">View {_esc(first_tr.alt_label or 'Alternate')}</button>
             </div>
           </div>
         </div>
