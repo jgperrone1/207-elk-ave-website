@@ -2044,8 +2044,8 @@ textarea {
 /* Disclosures & Regulatory Notices */
 .disclosure-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
 }
 
 .disclosure-card {
