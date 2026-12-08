@@ -1269,16 +1269,21 @@ textarea {
 
 .floor-explorer-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(1rem, 2.5vw, 2.5rem);
 }
 
 .floorplan-card {
+  width: 100%;
   background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
   box-shadow: var(--shadow-md);
   color: #11191c;
 }
@@ -1335,7 +1340,11 @@ textarea {
 
 .zone-cards-stack {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
 }
 
 .zone-card {
