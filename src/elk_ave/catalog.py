@@ -757,7 +757,7 @@ def build_property_listing() -> PropertyListing:
             title="Second Floor Waiting Room",
             caption="Bright, comfortable second-floor waiting lounge featuring natural window light and direct elevator lobby access for patients and visitors.",
             category="Lobby & Waiting",
-            image_path="assets/images/practice-pediatric-waiting.jpg",
+            image_path="assets/images/second-floor-waiting-room.jpg",
             provenance=Provenance(SOURCE_PDF, (13,), "Page 13 Pediatric Waiting Room."),
             is_conceptual=False,
             gallery_group="prior-tenant",
