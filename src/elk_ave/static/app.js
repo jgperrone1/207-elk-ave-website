@@ -345,8 +345,9 @@
       });
     });
 
-    const openFloorplanModal = () => {
-      const floor = data.floors.find((f) => f.level === state.activeFloorLevel);
+    const openFloorplanModal = (level) => {
+      const targetLevel = Number(level || state.activeFloorLevel);
+      const floor = data.floors.find((f) => f.level === targetLevel);
       if (!floor) return;
       openStandaloneLightbox(
         floor.floorplan_image,
@@ -355,8 +356,14 @@
       );
     };
 
-    if (zoomBtn) zoomBtn.addEventListener("click", openFloorplanModal);
-    if (canvasWrap) canvasWrap.addEventListener("click", openFloorplanModal);
+    document.querySelectorAll("[data-zoom-floor]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openFloorplanModal(el.getAttribute("data-zoom-floor"));
+      });
+    });
+
+    if (zoomBtn) zoomBtn.addEventListener("click", () => openFloorplanModal());
+    if (canvasWrap) canvasWrap.addEventListener("click", () => openFloorplanModal());
   }
 
   /* --------------------------------------------------------------------------

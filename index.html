@@ -680,118 +680,204 @@
       </div>
     </section>
 
-    <!-- Interactive Dual-Level Architectural Floorplan Explorer -->
+    <!-- Dual-Level Architectural Floorplans -->
     <section id="floorplans" class="section">
       <div class="container">
-        <div class="floor-switcher-bar">
-          <div>
-            <span class="eyebrow">Floorplans</span>
-            <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplan Explorer</h2>
-            <p class="section-subtitle">
-              Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
-            </p>
-          </div>
-          <div class="floor-tabs" role="tablist" aria-label="Building Floor Selector">
-            <button type="button" class="floor-tab-btn active" data-floor-level="1">Ground Level (1st Floor)</button>
-<button type="button" class="floor-tab-btn" data-floor-level="2">Upper Level (2nd Floor)</button>
-          </div>
+        <div class="section-header">
+          <span class="eyebrow">Floorplans</span>
+          <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplans</h2>
+          <p class="section-subtitle">
+            Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
+          </p>
         </div>
 
-        <div class="floor-explorer-grid">
-          <div class="floorplan-card">
-            <div class="floorplan-toolbar">
-              <div>
-                <strong id="floorplan-name" style="font-size: 1.1rem;">Ground Level (1st Floor)</strong>
-                <div id="floorplan-tagline" style="font-size: 0.82rem; color: #4b5c63;">High-Density Outpatient Clinical, Diagnostic &amp; Procedure Wing (~12,874 GSF)</div>
+        <div class="floors-stack">
+          
+        <div class="floor-block" data-floor-level="1">
+          <div class="floorplan-full-wrap">
+            <div class="floorplan-card">
+              <div class="floorplan-toolbar">
+                <div>
+                  <strong style="font-size: 1.15rem;">Ground Level (1st Floor)</strong>
+                  <div style="font-size: 0.85rem; color: #4b5c63;">High-Density Outpatient Clinical, Diagnostic &amp; Procedure Wing (~12,874 GSF)</div>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm floorplan-zoom-btn" data-zoom-floor="1" style="color:#11191c; background:#f3f7f6;">
+                  🔍 Fullscreen Schematic
+                </button>
               </div>
-              <button type="button" id="floorplan-zoom-btn" class="btn btn--secondary btn--sm" style="color:#11191c; background:#f3f7f6;">
-                🔍 Fullscreen Schematic
-              </button>
-            </div>
 
-            <div class="floorplan-canvas" id="floorplan-canvas-wrap" title="Click to enlarge architectural schematic">
-              <img id="floorplan-img" src="src/elk_ave/static/assets/images/floorplan-level-1.png" alt="Ground Level (1st Floor) Floorplan" />
-            </div>
-
-            <p id="floorplan-summary" style="font-size: 0.88rem; color: #3f4f56; margin-top: 1rem;">
-              Engineered for high-throughput outpatient care with dual waiting rooms, dedicated check-in/check-out reception, 24+ plumbed exam rooms, 7 procedure suites, 4 nurse workstations, dedicated diagnostic imaging &amp; laboratory infrastructure rooms, and separate exterior access doors.
-            </p>
-
-            <div class="floor-stats-strip">
-              <div>
-                <div class="floor-stat-num" id="floor-stat-exam">24+</div>
-                <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
+              <div class="floorplan-canvas" data-zoom-floor="1" title="Click to enlarge architectural schematic">
+                <img src="src/elk_ave/static/assets/images/floorplan-level-1.png" alt="Ground Level (1st Floor) Architectural Floorplan" />
               </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-proc">7</div>
-                <div class="floor-stat-lbl">Procedure Suites</div>
-              </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-rest">8</div>
-                <div class="floor-stat-lbl" id="floor-stat-rest-lbl">Ground-Floor Restrooms</div>
-                <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
+
+              <p style="font-size: 0.9rem; color: #3f4f56; margin-top: 1rem;">
+                Engineered for high-throughput outpatient care with dual waiting rooms, dedicated check-in/check-out reception, 24+ plumbed exam rooms, 7 procedure suites, 4 nurse workstations, dedicated diagnostic imaging &amp; laboratory infrastructure rooms, and separate exterior access doors.
+              </p>
+
+              <div class="floor-stats-strip">
+                <div>
+                  <div class="floor-stat-num">24+</div>
+                  <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">7</div>
+                  <div class="floor-stat-lbl">Procedure Suites</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">8</div>
+                  <div class="floor-stat-lbl">Ground-Floor Restrooms</div>
+                  <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="zone-cards-stack" id="floor-zones-container">
+          <div class="zone-cards-stack">
             
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">Patient Arrival, Dual Waiting &amp; Intake Suite</h4>
-            <span class="zone-badge">Lobby + 2 Waiting Rooms + 3 Intake/Admin Rooms</span>
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Patient Arrival, Dual Waiting &amp; Intake Suite</h4>
+                <span class="zone-badge">Lobby + 2 Waiting Rooms + 3 Intake/Admin Rooms</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>Covered main entry vestibule off Elk Ave S with adjacent ADA parking</li><li>Main Waiting Room &amp; separate Pediatric/Sub-Waiting Lounge to isolate patient cohorts</li><li>Dedicated Check-In / Check-Out Reception window, 2 Intake Offices, and secure File Room</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Multi-provider check-in</span><span class="infra-tag">Well-child vs. sick-visit waiting separation</span><span class="infra-tag">Spacious patient arrival lobby and intake reception counter</span>
+              </div>
+            </article>
+            
+
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Primary &amp; Specialty Exam Pod Corridors</h4>
+                <span class="zone-badge">24+ Private Exam Suites</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>24+ private exam rooms arranged in efficient double-loaded clinical pods</li><li>Existing cabinetry, sinks, wet-wall plumbing, and medical-grade electrical layouts</li><li>Existing wet-wall plumbing and direct subfloor/basement utility access for streamlined clinical or dental equipment installation.</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Primary Care &amp; Family Medicine</span><span class="infra-tag">Multi-specialty outpatient clinics</span><span class="infra-tag">Dental &amp; clinical hygiene operatories</span>
+              </div>
+            </article>
+            
+
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Procedure, Imaging &amp; Diagnostic Wing</h4>
+                <span class="zone-badge">7 Procedure Suites + Dedicated Diagnostic &amp; Lab Rooms</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>7 specialized procedure rooms along the southern and central clinical wings</li><li>Dedicated X-Ray suite with private Dressing Room and diagnostic Reading Room infrastructure (equipment not included)</li><li>Dedicated Blood Draw station, Clinical Lab room, EKG suite, and Med/Supply closets</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Outpatient dermatology, aesthetics &amp; clinical procedures</span><span class="infra-tag">Urgent care &amp; orthopedic walk-in diagnostics</span><span class="infra-tag">On-site phlebotomy and point-of-care testing</span>
+              </div>
+            </article>
+            
+
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Nurse Stations &amp; Clinical Operations Core</h4>
+                <span class="zone-badge">4 Nurse Stations + 6 Private Physician Offices + 8 Restrooms</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>4 strategically positioned Nurse Workstations and Work Alcoves with sightlines down exam corridors</li><li>6 private physician/provider consultation offices distributed across clinical pods</li><li>Central passenger elevator, 3 interior stairwells, and separate exterior access doors</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Care team charting &amp; triage</span><span class="infra-tag">Provider dictation &amp; telemedicine consults</span><span class="infra-tag">Efficient staff circulation and provider consultation</span>
+              </div>
+            </article>
+            
           </div>
-          <ul class="zone-highlights">
-            <li>Covered main entry vestibule off Elk Ave S with adjacent ADA parking</li><li>Main Waiting Room &amp; separate Pediatric/Sub-Waiting Lounge to isolate patient cohorts</li><li>Dedicated Check-In / Check-Out Reception window, 2 Intake Offices, and secure File Room</li>
-          </ul>
-          <div class="infra-tags">
-            <span class="infra-tag">Multi-provider check-in</span><span class="infra-tag">Well-child vs. sick-visit waiting separation</span><span class="infra-tag">Spacious patient arrival lobby and intake reception counter</span>
-          </div>
-        </article>
+        </div>
         
 
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">Primary &amp; Specialty Exam Pod Corridors</h4>
-            <span class="zone-badge">24+ Private Exam Suites</span>
-          </div>
-          <ul class="zone-highlights">
-            <li>24+ private exam rooms arranged in efficient double-loaded clinical pods</li><li>Existing cabinetry, sinks, wet-wall plumbing, and medical-grade electrical layouts</li><li>Existing wet-wall plumbing and direct subfloor/basement utility access for streamlined clinical or dental equipment installation.</li>
-          </ul>
-          <div class="infra-tags">
-            <span class="infra-tag">Primary Care &amp; Family Medicine</span><span class="infra-tag">Multi-specialty outpatient clinics</span><span class="infra-tag">Dental &amp; clinical hygiene operatories</span>
-          </div>
-        </article>
-        
+        <div class="floor-block" data-floor-level="2">
+          <div class="floorplan-full-wrap">
+            <div class="floorplan-card">
+              <div class="floorplan-toolbar">
+                <div>
+                  <strong style="font-size: 1.15rem;">Upper Level (2nd Floor)</strong>
+                  <div style="font-size: 0.85rem; color: #4b5c63;">Behavioral Health, Outpatient Therapy, Executive Offices &amp; Multi-Purpose Wing (~7,382 GSF)</div>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm floorplan-zoom-btn" data-zoom-floor="2" style="color:#11191c; background:#f3f7f6;">
+                  🔍 Fullscreen Schematic
+                </button>
+              </div>
 
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">Procedure, Imaging &amp; Diagnostic Wing</h4>
-            <span class="zone-badge">7 Procedure Suites + Dedicated Diagnostic &amp; Lab Rooms</span>
-          </div>
-          <ul class="zone-highlights">
-            <li>7 specialized procedure rooms along the southern and central clinical wings</li><li>Dedicated X-Ray suite with private Dressing Room and diagnostic Reading Room infrastructure (equipment not included)</li><li>Dedicated Blood Draw station, Clinical Lab room, EKG suite, and Med/Supply closets</li>
-          </ul>
-          <div class="infra-tags">
-            <span class="infra-tag">Outpatient dermatology, aesthetics &amp; clinical procedures</span><span class="infra-tag">Urgent care &amp; orthopedic walk-in diagnostics</span><span class="infra-tag">On-site phlebotomy and point-of-care testing</span>
-          </div>
-        </article>
-        
+              <div class="floorplan-canvas" data-zoom-floor="2" title="Click to enlarge architectural schematic">
+                <img src="src/elk_ave/static/assets/images/floorplan-level-2.png" alt="Upper Level (2nd Floor) Architectural Floorplan" />
+              </div>
 
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">Nurse Stations &amp; Clinical Operations Core</h4>
-            <span class="zone-badge">4 Nurse Stations + 6 Private Physician Offices + 8 Restrooms</span>
+              <p style="font-size: 0.9rem; color: #3f4f56; margin-top: 1rem;">
+                Flexible second-story layout accessible via central commercial elevator and three interior stairwells, featuring 11 sink-equipped clinical rooms, a built-in laboratory suite (#235), a 576 sq ft clear-span multi-purpose conference hall (#222), a secondary conference/break lounge, 16+ private behavioral health, therapy, or administrative offices, and 4 dedicated restrooms.
+              </p>
+
+              <div class="floor-stats-strip">
+                <div>
+                  <div class="floor-stat-num">11+</div>
+                  <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">1</div>
+                  <div class="floor-stat-lbl">Procedure Suites</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">4</div>
+                  <div class="floor-stat-lbl">Upper-Level Restrooms</div>
+                  <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <ul class="zone-highlights">
-            <li>4 strategically positioned Nurse Workstations and Work Alcoves with sightlines down exam corridors</li><li>6 private physician/provider consultation offices distributed across clinical pods</li><li>Central passenger elevator, 3 interior stairwells, and separate exterior access doors</li>
-          </ul>
-          <div class="infra-tags">
-            <span class="infra-tag">Care team charting &amp; triage</span><span class="infra-tag">Provider dictation &amp; telemedicine consults</span><span class="infra-tag">Efficient staff circulation and provider consultation</span>
+
+          <div class="zone-cards-stack">
+            
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Upper Clinical &amp; Built-In Laboratory Suite</h4>
+                <span class="zone-badge">11 Sink-Equipped Rooms + Lab Suite (#235)</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>11 plumbed exam/clinical rooms ideal for specialty practice or clinical treatment suites</li><li>Built-Out Laboratory (#235) with built-in cabinetry and plumbing</li><li>Dedicated upper Waiting Room and Reception station adjacent to elevator shaft</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Specialty clinic or independently leased 2nd-floor practice</span><span class="infra-tag">Physical/occupational therapy &amp; rehabilitation gym</span><span class="infra-tag">Clinical consultation &amp; procedural support</span>
+              </div>
+            </article>
+            
+
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Clear-Span Multi-Purpose Conference &amp; Staff Lounge Core</h4>
+                <span class="zone-badge">576 SF Hall (#222) + Lounge + 2 Kitchens</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>Suite #222 offers a 24 x 24 ft (576 sq ft) clear-span collaboration, boardroom, or group therapy hall</li><li>Expansive 2nd-floor Breakroom / Staff Lounge with natural window light and kitchen cabinetry</li><li>Supports small-group provider meetings &amp; clinical case conferences</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Small-group provider meetings &amp; clinical case conferences</span><span class="infra-tag">Group behavioral therapy or cardiac/pulmonary rehab</span><span class="infra-tag">Physician lounge &amp; staff wellness suite</span>
+              </div>
+            </article>
+            
+
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">Executive, Behavioral Health &amp; Administrative Wing</h4>
+                <span class="zone-badge">16+ Private Perimeter Offices</span>
+              </div>
+              <ul class="zone-highlights">
+                <li>Quiet perimeter wing with 16+ private windowed offices and central storage</li><li>Acoustically separated from ground-floor acute clinical traffic</li><li>Direct stairwell and central elevator connectivity</li>
+              </ul>
+              <div class="infra-tags">
+                <span class="infra-tag">Outpatient behavioral health, psychiatry &amp; counseling suites</span><span class="infra-tag">Healthcare administration, billing &amp; telehealth hub</span><span class="infra-tag">Multi-disciplinary medical group headquarters</span>
+              </div>
+            </article>
+            
           </div>
-        </article>
+        </div>
         
-          </div>
         </div>
       </div>
     </section>

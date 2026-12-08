@@ -128,29 +128,73 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         for idx, t in enumerate(listing.transformations)
     )
 
-    # Floor Explorer Default Level 1
-    first_floor = listing.floors[0]
-    floor_tabs_html = "\n".join(
-        f"""<button type="button" class="floor-tab-btn{' active' if idx == 0 else ''}" data-floor-level="{f.level}">{_esc(f.name)}</button>"""
-        for idx, f in enumerate(listing.floors)
-    )
-    first_floor_zones_html = "\n".join(
-        f"""
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">{_esc(z.name)}</h4>
-            <span class="zone-badge">{_esc(z.room_count_label)}</span>
+    # Dual-Level Floorplan Blocks (Both floors visible simultaneously, full width)
+    def _render_floor_block(f: Any) -> str:
+        zones_html = "\n".join(
+            f"""
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">{_esc(z.name)}</h4>
+                <span class="zone-badge">{_esc(z.room_count_label)}</span>
+              </div>
+              <ul class="zone-highlights">
+                {"".join(f"<li>{_esc(h)}</li>" for h in z.highlights)}
+              </ul>
+              <div class="infra-tags">
+                {"".join(f'<span class="infra-tag">{_esc(u)}</span>' for u in z.ideal_uses)}
+              </div>
+            </article>
+            """
+            for z in f.zones
+        )
+        restroom_lbl = "Ground-Floor Restrooms" if f.level == 1 else "Upper-Level Restrooms"
+        return f"""
+        <div class="floor-block" data-floor-level="{f.level}">
+          <div class="floorplan-full-wrap">
+            <div class="floorplan-card">
+              <div class="floorplan-toolbar">
+                <div>
+                  <strong style="font-size: 1.15rem;">{_esc(f.name)}</strong>
+                  <div style="font-size: 0.85rem; color: #4b5c63;">{_esc(f.tagline)}</div>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm floorplan-zoom-btn" data-zoom-floor="{f.level}" style="color:#11191c; background:#f3f7f6;">
+                  🔍 Fullscreen Schematic
+                </button>
+              </div>
+
+              <div class="floorplan-canvas" data-zoom-floor="{f.level}" title="Click to enlarge architectural schematic">
+                <img src="{_esc(_asset(f.floorplan_image))}" alt="{_esc(f.name)} Architectural Floorplan" />
+              </div>
+
+              <p style="font-size: 0.9rem; color: #3f4f56; margin-top: 1rem;">
+                {_esc(f.summary)}
+              </p>
+
+              <div class="floor-stats-strip">
+                <div>
+                  <div class="floor-stat-num">{f.exam_and_clinical_rooms}+</div>
+                  <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">{f.procedure_rooms}</div>
+                  <div class="floor-stat-lbl">Procedure Suites</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">{f.restrooms}</div>
+                  <div class="floor-stat-lbl">{restroom_lbl}</div>
+                  <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <ul class="zone-highlights">
-            {"".join(f"<li>{_esc(h)}</li>" for h in z.highlights)}
-          </ul>
-          <div class="infra-tags">
-            {"".join(f'<span class="infra-tag">{_esc(u)}</span>' for u in z.ideal_uses)}
+
+          <div class="zone-cards-stack">
+            {zones_html}
           </div>
-        </article>
+        </div>
         """
-        for z in first_floor.zones
-    )
+
+    floors_html = "\n".join(_render_floor_block(f) for f in listing.floors)
 
     # Calculator Specialty Options
     calc_options_html = "\n".join(
@@ -585,62 +629,19 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       </div>
     </section>
 
-    <!-- Interactive Dual-Level Architectural Floorplan Explorer -->
+    <!-- Dual-Level Architectural Floorplans -->
     <section id="floorplans" class="section">
       <div class="container">
-        <div class="floor-switcher-bar">
-          <div>
-            <span class="eyebrow">Floorplans</span>
-            <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplan Explorer</h2>
-            <p class="section-subtitle">
-              Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
-            </p>
-          </div>
-          <div class="floor-tabs" role="tablist" aria-label="Building Floor Selector">
-            {floor_tabs_html}
-          </div>
+        <div class="section-header">
+          <span class="eyebrow">Floorplans</span>
+          <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplans</h2>
+          <p class="section-subtitle">
+            Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
+          </p>
         </div>
 
-        <div class="floor-explorer-grid">
-          <div class="floorplan-card">
-            <div class="floorplan-toolbar">
-              <div>
-                <strong id="floorplan-name" style="font-size: 1.1rem;">{_esc(first_floor.name)}</strong>
-                <div id="floorplan-tagline" style="font-size: 0.82rem; color: #4b5c63;">{_esc(first_floor.tagline)}</div>
-              </div>
-              <button type="button" id="floorplan-zoom-btn" class="btn btn--secondary btn--sm" style="color:#11191c; background:#f3f7f6;">
-                🔍 Fullscreen Schematic
-              </button>
-            </div>
-
-            <div class="floorplan-canvas" id="floorplan-canvas-wrap" title="Click to enlarge architectural schematic">
-              <img id="floorplan-img" src="{_esc(_asset(first_floor.floorplan_image))}" alt="{_esc(first_floor.name)} Floorplan" />
-            </div>
-
-            <p id="floorplan-summary" style="font-size: 0.88rem; color: #3f4f56; margin-top: 1rem;">
-              {_esc(first_floor.summary)}
-            </p>
-
-            <div class="floor-stats-strip">
-              <div>
-                <div class="floor-stat-num" id="floor-stat-exam">{first_floor.exam_and_clinical_rooms}+</div>
-                <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
-              </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-proc">{first_floor.procedure_rooms}</div>
-                <div class="floor-stat-lbl">Procedure Suites</div>
-              </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-rest">{first_floor.restrooms}</div>
-                <div class="floor-stat-lbl" id="floor-stat-rest-lbl">Ground-Floor Restrooms</div>
-                <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="zone-cards-stack" id="floor-zones-container">
-            {first_floor_zones_html}
-          </div>
+        <div class="floors-stack">
+          {floors_html}
         </div>
       </div>
     </section>
