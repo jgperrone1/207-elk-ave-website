@@ -185,7 +185,13 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("not actual existing condition", html_output)
         self.assertIn("Executive Office Suite", html_output)
         self.assertIn("custom Hammary solid hardwood armoire", html_output)
-        self.assertIn("ACTUAL: RENOVATED PHOTO WITH FURNISHINGS", html_output)
+        self.assertIn("RENOVATED PHOTO WITH FURNISHINGS", html_output)
+        self.assertIn("Renovations In Progress: (actual photos)", html_output)
+        self.assertIn("renovation-office-lvp-prep.jpg", html_output)
+        self.assertIn("renovation-office-lvp-installed.jpg", html_output)
+        self.assertIn("renovation-waiting-lounge-prep.jpg", html_output)
+        self.assertNotIn("Renovated Central Nurse Workstation", html_output)
+        self.assertNotIn("2nd Floor Executive Conference &amp; Staff Lounge", html_output)
         self.assertNotIn("this piece", html_output)
         self.assertIn("executive-office-furnished.jpg", html_output)
         self.assertIn("gallery-card-badge--conceptual", html_output)
@@ -201,11 +207,13 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         # Verify gallery group segregation
         exterior_assets = [g for g in self.listing.gallery if g.gallery_group == "exterior"]
         prior_tenant_assets = [g for g in self.listing.gallery if g.gallery_group == "prior-tenant"]
+        in_progress_assets = [g for g in self.listing.gallery if g.gallery_group == "in-progress"]
         renovation_assets = [g for g in self.listing.gallery if g.gallery_group == "renovations"]
         self.assertEqual(len(exterior_assets), 4)
         self.assertEqual(len(prior_tenant_assets), 4)
-        self.assertEqual(len(renovation_assets), 7)
-        self.assertEqual(len(self.listing.gallery), 15)
+        self.assertEqual(len(in_progress_assets), 4)
+        self.assertEqual(len(renovation_assets), 4)
+        self.assertEqual(len(self.listing.gallery), 16)
 
     def test_provenance_preserved_across_all_entities(self) -> None:
         for metric in self.listing.metrics:

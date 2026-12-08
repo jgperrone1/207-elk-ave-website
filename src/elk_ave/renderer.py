@@ -212,6 +212,7 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
 
     exterior_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "exterior")
     prior_tenant_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "prior-tenant")
+    in_progress_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "in-progress")
     renovations_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "renovations")
     actual_count = sum(1 for g in listing.gallery if not g.is_conceptual)
     conceptual_count = sum(1 for g in listing.gallery if g.is_conceptual)
@@ -694,15 +695,31 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
             </div>
           </div>
 
+          <!-- Renovations In Progress Section -->
+          <div class="gallery-group" id="gallery-in-progress-group" data-group-type="in-progress">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--actual">
+                ● Actual Renovation Photos
+              </div>
+              <h3 class="gallery-group-title">Renovations In Progress: (actual photos)</h3>
+              <p class="gallery-group-desc">
+                Current on-site photographs documenting active interior painting, luxury vinyl plank (LVP) flooring installation, and the refreshed Executive Office Suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-in-progress-grid">
+              {in_progress_gallery_cards}
+            </div>
+          </div>
+
           <!-- Architectural Renovation & Modernization Concepts Section -->
           <div class="gallery-group" id="gallery-renovations-group" data-group-type="renovations">
             <div class="gallery-group-header">
               <div class="gallery-group-pill gallery-group-pill--conceptual">
-                ✦ Conceptual &amp; Renovated Spaces
+                ✦ Conceptual Renovations (Illustrative Only)
               </div>
               <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
               <p class="gallery-group-desc">
-                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and care-team station upgrades alongside the actual renovated Executive Office Suite.
+                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and finish upgrades across exterior and patient care spaces (actual delivery condition governed by lease terms).
               </p>
             </div>
             <div class="gallery-grid" id="gallery-renovations-grid">
