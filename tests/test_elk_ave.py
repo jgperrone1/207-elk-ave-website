@@ -185,7 +185,6 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("not actual existing condition", html_output)
         self.assertIn("Executive Office Suite", html_output)
         self.assertIn("custom Hammary solid hardwood armoire", html_output)
-        self.assertIn("RENOVATED PHOTO WITH FURNISHINGS", html_output)
         self.assertIn("Renovations In Progress: (actual photos)", html_output)
         self.assertIn("renovation-office-lvp-prep.jpg", html_output)
         self.assertIn("renovation-office-lvp-installed.jpg", html_output)
@@ -195,14 +194,17 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertNotIn("this piece", html_output)
         self.assertIn("executive-office-furnished.jpg", html_output)
         self.assertIn("gallery-card-badge--conceptual", html_output)
-        self.assertIn("gallery-card-badge--actual", html_output)
+        self.assertNotIn("gallery-card-badge--actual", html_output)
+        self.assertNotIn("Actual Property Photographs (Existing Condition)", html_output)
+        self.assertNotIn("Existing Interior Photographs", html_output)
         self.assertIn("Conceptual Renovation", html_output)
         self.assertNotIn("Conceptual Concept", html_output)
         self.assertNotIn("gallery-type-tag", html_output)
         self.assertIn("Exterior &amp; Aerial Views", html_output)
-        self.assertIn("Actual Photos from prior tenant: HH Lincoln Health Primary Care", html_output)
+        self.assertIn("Actual Photos From Prior Tenant: HH Lincoln Health Primary Care", html_output)
         self.assertIn("Architectural Renovation &amp; Modernization Concepts", html_output)
         self.assertIn('<li><a href="#overview">Overview</a></li>\n          <li><a href="#gallery">Gallery</a></li>', html_output)
+        self.assertLess(html_output.index('id="gallery"'), html_output.index('id="specialties"'))
 
         # Verify gallery group segregation
         exterior_assets = [g for g in self.listing.gallery if g.gallery_group == "exterior"]

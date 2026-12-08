@@ -193,13 +193,14 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
 
     def _render_gallery_card(g: GalleryAsset) -> str:
         type_class = "conceptual" if g.is_conceptual else "actual"
-        type_label = g.badge_label or ("Conceptual Renovation" if g.is_conceptual else "Actual Photo")
+        badge_html = (
+            '\n            <span class="gallery-card-badge gallery-card-badge--conceptual">Conceptual Renovation</span>'
+            if g.is_conceptual
+            else ""
+        )
         return f"""
         <article class="gallery-item" data-gallery-item="{_esc(g.id)}" data-item-category="{_esc(g.category)}" data-item-type="{type_class}">
-          <div class="gallery-thumb">
-            <span class="gallery-card-badge gallery-card-badge--{type_class}">
-              {_esc(type_label)}
-            </span>
+          <div class="gallery-thumb">{badge_html}
             <img src="{_esc(_asset(g.image_path))}" alt="{_esc(g.title)}" loading="lazy" />
           </div>
           <div class="gallery-meta">
@@ -375,8 +376,101 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       </div>
     </section>
 
+    <!-- Filterable High-Resolution Property Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Media Gallery</span>
+          <h2 class="section-title">Property &amp; Campus Gallery</h2>
+          <p class="section-subtitle">
+            Explore authentic property photographs of 207 Elk Ave S alongside conceptual architectural renovation concepts. Click any card to inspect in fullscreen.
+          </p>
+        </div>
+
+        <div class="gallery-controls-bar">
+          <div class="gallery-segment-control" role="group" aria-label="Photo Type Selector">
+            <button type="button" class="gallery-segment-btn active" data-gallery-type="all">
+              All Views ({len(listing.gallery)})
+            </button>
+            <button type="button" class="gallery-segment-btn" data-gallery-type="actual">
+              <span class="segment-indicator segment-indicator--actual"></span>
+              Actual Property Photos ({actual_count})
+            </button>
+            <button type="button" class="gallery-segment-btn" data-gallery-type="conceptual">
+              <span class="segment-indicator segment-indicator--conceptual"></span>
+              Conceptual Renovations ({conceptual_count})
+            </button>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="Gallery Category Filter">
+            {gallery_filters_html}
+          </div>
+        </div>
+
+        <div class="gallery-groups-container">
+          <!-- Exterior & Aerial Views Section -->
+          <div class="gallery-group" id="gallery-exterior-group" data-group-type="exterior">
+            <div class="gallery-group-header">
+              <h3 class="gallery-group-title">Exterior &amp; Aerial Views</h3>
+              <p class="gallery-group-desc">
+                Street-level exterior, drone aerial frontage, and certified boundary views of Tract 1 (0.39 AC) and Tract 2 (0.45 AC).
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-exterior-grid">
+              {exterior_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Prior Tenant Actual Interior Photos Section -->
+          <div class="gallery-group" id="gallery-prior-tenant-group" data-group-type="prior-tenant">
+            <div class="gallery-group-header">
+              <h3 class="gallery-group-title">Actual Photos From Prior Tenant: HH Lincoln Health Primary Care</h3>
+              <p class="gallery-group-desc">
+                Actual interior photographs showing the commercial elevator lobby, primary and second-floor waiting lounges, and administrative intake suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-prior-tenant-grid">
+              {prior_tenant_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Renovations In Progress Section -->
+          <div class="gallery-group" id="gallery-in-progress-group" data-group-type="in-progress">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--actual">
+                ● Actual Renovation Photos
+              </div>
+              <h3 class="gallery-group-title">Renovations In Progress: (actual photos)</h3>
+              <p class="gallery-group-desc">
+                Current on-site photographs documenting active interior painting, luxury vinyl plank (LVP) flooring installation, and the refreshed Executive Office Suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-in-progress-grid">
+              {in_progress_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Architectural Renovation & Modernization Concepts Section -->
+          <div class="gallery-group" id="gallery-renovations-group" data-group-type="renovations">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--conceptual">
+                ✦ Conceptual Renovations (Illustrative Only)
+              </div>
+              <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
+              <p class="gallery-group-desc">
+                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and finish upgrades across exterior and patient care spaces (actual delivery condition governed by lease terms).
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-renovations-grid">
+              {renovations_gallery_cards}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Specialty Fit Explorer -->
-    <section id="specialties" class="section">
+    <section id="specialties" class="section section--alt">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Clinical Adaptability</span>
@@ -625,105 +719,6 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
                   <p style="font-size:0.8rem; color:var(--text-secondary);">Expansive paved private lot directly across Elk Ave S.</p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Filterable High-Resolution Property Gallery -->
-    <section id="gallery" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Media Gallery</span>
-          <h2 class="section-title">Property &amp; Campus Gallery</h2>
-          <p class="section-subtitle">
-            Explore authentic property photographs of 207 Elk Ave S alongside conceptual architectural renovation concepts. Click any card to inspect in fullscreen.
-          </p>
-        </div>
-
-        <div class="gallery-controls-bar">
-          <div class="gallery-segment-control" role="group" aria-label="Photo Type Selector">
-            <button type="button" class="gallery-segment-btn active" data-gallery-type="all">
-              All Views ({len(listing.gallery)})
-            </button>
-            <button type="button" class="gallery-segment-btn" data-gallery-type="actual">
-              <span class="segment-indicator segment-indicator--actual"></span>
-              Actual Property Photos ({actual_count})
-            </button>
-            <button type="button" class="gallery-segment-btn" data-gallery-type="conceptual">
-              <span class="segment-indicator segment-indicator--conceptual"></span>
-              Conceptual Renovations ({conceptual_count})
-            </button>
-          </div>
-
-          <div class="gallery-filters" role="group" aria-label="Gallery Category Filter">
-            {gallery_filters_html}
-          </div>
-        </div>
-
-        <div class="gallery-groups-container">
-          <!-- Exterior & Aerial Views Section -->
-          <div class="gallery-group" id="gallery-exterior-group" data-group-type="exterior">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--actual">
-                ● Actual Property Photographs (Existing Condition)
-              </div>
-              <h3 class="gallery-group-title">Exterior &amp; Aerial Views</h3>
-              <p class="gallery-group-desc">
-                Street-level exterior, drone aerial frontage, and certified boundary views of Tract 1 (0.39 AC) and Tract 2 (0.45 AC).
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-exterior-grid">
-              {exterior_gallery_cards}
-            </div>
-          </div>
-
-          <!-- Prior Tenant Actual Interior Photos Section -->
-          <div class="gallery-group" id="gallery-prior-tenant-group" data-group-type="prior-tenant">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--actual">
-                ● Existing Interior Photographs
-              </div>
-              <h3 class="gallery-group-title">Actual Photos from prior tenant: HH Lincoln Health Primary Care</h3>
-              <p class="gallery-group-desc">
-                Actual interior photographs showing the commercial elevator lobby, primary and second-floor waiting lounges, and administrative intake suite.
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-prior-tenant-grid">
-              {prior_tenant_gallery_cards}
-            </div>
-          </div>
-
-          <!-- Renovations In Progress Section -->
-          <div class="gallery-group" id="gallery-in-progress-group" data-group-type="in-progress">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--actual">
-                ● Actual Renovation Photos
-              </div>
-              <h3 class="gallery-group-title">Renovations In Progress: (actual photos)</h3>
-              <p class="gallery-group-desc">
-                Current on-site photographs documenting active interior painting, luxury vinyl plank (LVP) flooring installation, and the refreshed Executive Office Suite.
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-in-progress-grid">
-              {in_progress_gallery_cards}
-            </div>
-          </div>
-
-          <!-- Architectural Renovation & Modernization Concepts Section -->
-          <div class="gallery-group" id="gallery-renovations-group" data-group-type="renovations">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--conceptual">
-                ✦ Conceptual Renovations (Illustrative Only)
-              </div>
-              <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
-              <p class="gallery-group-desc">
-                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and finish upgrades across exterior and patient care spaces (actual delivery condition governed by lease terms).
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-renovations-grid">
-              {renovations_gallery_cards}
             </div>
           </div>
         </div>
