@@ -185,7 +185,7 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("not actual existing condition", html_output)
         self.assertIn("Executive Office Suite", html_output)
         self.assertIn("custom Hammary solid hardwood armoire", html_output)
-        self.assertIn("Previously empty office, actual renovated photo with furnishings", html_output)
+        self.assertIn("ACTUAL: RENOVATED PHOTO WITH FURNISHINGS", html_output)
         self.assertNotIn("this piece", html_output)
         self.assertIn("executive-office-furnished.jpg", html_output)
         self.assertIn("gallery-card-badge--conceptual", html_output)
@@ -193,15 +193,19 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("Conceptual Renovation", html_output)
         self.assertNotIn("Conceptual Concept", html_output)
         self.assertNotIn("gallery-type-tag", html_output)
-        self.assertIn("Actual Property Photographs (Existing Condition)", html_output)
-        self.assertIn("Conceptual Renovations (Illustrative Only)", html_output)
+        self.assertIn("Exterior &amp; Aerial Views", html_output)
+        self.assertIn("Actual Photos from prior tenant: HH Lincoln Health Primary Care", html_output)
+        self.assertIn("Architectural Renovation &amp; Modernization Concepts", html_output)
+        self.assertIn('<li><a href="#overview">Overview</a></li>\n          <li><a href="#gallery">Gallery</a></li>', html_output)
 
-        # Verify gallery conceptual segregation
-        actual_assets = [g for g in self.listing.gallery if not g.is_conceptual]
-        conceptual_assets = [g for g in self.listing.gallery if g.is_conceptual]
-        self.assertEqual(len(actual_assets), 14)
-        self.assertEqual(len(conceptual_assets), 6)
-        self.assertEqual(len(self.listing.gallery), 20)
+        # Verify gallery group segregation
+        exterior_assets = [g for g in self.listing.gallery if g.gallery_group == "exterior"]
+        prior_tenant_assets = [g for g in self.listing.gallery if g.gallery_group == "prior-tenant"]
+        renovation_assets = [g for g in self.listing.gallery if g.gallery_group == "renovations"]
+        self.assertEqual(len(exterior_assets), 4)
+        self.assertEqual(len(prior_tenant_assets), 4)
+        self.assertEqual(len(renovation_assets), 7)
+        self.assertEqual(len(self.listing.gallery), 15)
 
     def test_provenance_preserved_across_all_entities(self) -> None:
         for metric in self.listing.metrics:
@@ -303,7 +307,7 @@ class RendererAndServerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "dist"
             manifest = build_static_site(out_dir)
-            self.assertGreaterEqual(manifest["verified_asset_count"], 25)
+            self.assertGreaterEqual(manifest["verified_asset_count"], 24)
             self.assertTrue((out_dir / "index.html").is_file())
             self.assertTrue((out_dir / "styles.css").is_file())
             self.assertTrue((out_dir / "app.js").is_file())

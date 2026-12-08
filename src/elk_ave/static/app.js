@@ -424,12 +424,10 @@
 
       // Update group section visibility
       groups.forEach((grp) => {
-        const grpType = grp.getAttribute("data-group-type");
-        const grpMatch = activeType === "all" || activeType === grpType;
         const hasVisibleCards = Array.from(
           grp.querySelectorAll("[data-gallery-item]")
         ).some((c) => c.style.display !== "none");
-        grp.style.display = grpMatch && hasVisibleCards ? "block" : "none";
+        grp.style.display = hasVisibleCards ? "block" : "none";
       });
     }
 

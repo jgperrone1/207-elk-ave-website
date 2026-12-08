@@ -210,8 +210,9 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         </article>
         """
 
-    actual_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if not g.is_conceptual)
-    conceptual_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.is_conceptual)
+    exterior_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "exterior")
+    prior_tenant_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "prior-tenant")
+    renovations_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "renovations")
     actual_count = sum(1 for g in listing.gallery if not g.is_conceptual)
     conceptual_count = sum(1 for g in listing.gallery if g.is_conceptual)
 
@@ -246,12 +247,12 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       <nav id="primary-navigation" class="header-nav" aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#overview">Overview</a></li>
+          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#specialties">Specialties</a></li>
           <li><a href="#transformations">Renovations</a></li>
           <li><a href="#floorplans">Floorplans</a></li>
           <li><a href="#advantages">Advantages</a></li>
           <li><a href="#location">Parking</a></li>
-          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#disclosures" class="nav-disclosure-link">Disclosures</a></li>
         </ul>
       </nav>
@@ -661,35 +662,51 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         </div>
 
         <div class="gallery-groups-container">
-          <!-- Actual Property Photographs Section -->
-          <div class="gallery-group" id="gallery-actual-group" data-group-type="actual">
+          <!-- Exterior & Aerial Views Section -->
+          <div class="gallery-group" id="gallery-exterior-group" data-group-type="exterior">
             <div class="gallery-group-header">
               <div class="gallery-group-pill gallery-group-pill--actual">
                 ● Actual Property Photographs (Existing Condition)
               </div>
-              <h3 class="gallery-group-title">Authentic Interior, Exterior, Aerial &amp; Campus Views</h3>
+              <h3 class="gallery-group-title">Exterior &amp; Aerial Views</h3>
               <p class="gallery-group-desc">
-                Current photography showing the intact clinical exam suites, furnished executive offices, commercial elevator lobby, waiting rooms, campus streetscape, and certified boundary surveys.
+                Street-level exterior, drone aerial frontage, and certified boundary views of Tract 1 (0.39 AC) and Tract 2 (0.45 AC).
               </p>
             </div>
-            <div class="gallery-grid" id="gallery-actual-grid">
-              {actual_gallery_cards}
+            <div class="gallery-grid" id="gallery-exterior-grid">
+              {exterior_gallery_cards}
             </div>
           </div>
 
-          <!-- Conceptual Renovations Section -->
-          <div class="gallery-group" id="gallery-conceptual-group" data-group-type="conceptual">
+          <!-- Prior Tenant Actual Interior Photos Section -->
+          <div class="gallery-group" id="gallery-prior-tenant-group" data-group-type="prior-tenant">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--actual">
+                ● Existing Interior Photographs
+              </div>
+              <h3 class="gallery-group-title">Actual Photos from prior tenant: HH Lincoln Health Primary Care</h3>
+              <p class="gallery-group-desc">
+                Actual interior photographs showing the commercial elevator lobby, primary and second-floor waiting lounges, and administrative intake suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-prior-tenant-grid">
+              {prior_tenant_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Architectural Renovation & Modernization Concepts Section -->
+          <div class="gallery-group" id="gallery-renovations-group" data-group-type="renovations">
             <div class="gallery-group-header">
               <div class="gallery-group-pill gallery-group-pill--conceptual">
-                ✦ Conceptual Renovations (Illustrative Only)
+                ✦ Conceptual &amp; Renovated Spaces
               </div>
               <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
               <p class="gallery-group-desc">
-                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and care-team station upgrades across patient care suites (actual delivery condition governed by lease terms).
+                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and care-team station upgrades alongside the actual renovated Executive Office Suite.
               </p>
             </div>
-            <div class="gallery-grid" id="gallery-conceptual-grid">
-              {conceptual_gallery_cards}
+            <div class="gallery-grid" id="gallery-renovations-grid">
+              {renovations_gallery_cards}
             </div>
           </div>
         </div>
