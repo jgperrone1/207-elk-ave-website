@@ -203,26 +203,44 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
     )
 
     # Strategic Pillars (21 Generalized Points)
+    pillar_badges = {
+        "turnkey-clinical": "Clinical Infrastructure",
+        "parking-location": "Parking & Access",
+        "partnership-vision": "Ownership Heritage",
+    }
+    pillar_tags = {
+        "turnkey-clinical": (
+            "35+ Wet-Wall Clinical Rooms",
+            "12–18 Months Faster Delivery",
+            "Dual Elevator-Connected Levels",
+        ),
+        "parking-location": (
+            "~0.5-Acre Dedicated Lot (Tract 2)",
+            "Downtown Square Walkability",
+            "US-64 / US-231 / US-431 Crossroads",
+        ),
+        "partnership-vision": (
+            "Established Medical Landmark",
+            "Flexible NNN Lease Frameworks",
+            "Local Incentive Assistance",
+        ),
+    }
     pillars_html = "\n".join(
         f"""
-        <article class="pillar-card">
-          <div class="pillar-subtitle">{_esc(p.subtitle)}</div>
-          <h3 class="pillar-title">{_esc(p.title)}</h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary);">{_esc(p.summary)}</p>
-          <ul class="pillar-points">
+        <article class="pillar-card feature-stack-card">
+          <div class="feature-card-header">
+            <h3 class="feature-card-title">{_esc(p.title)}</h3>
+            <span class="feature-card-badge">{_esc(pillar_badges.get(p.id, p.subtitle))}</span>
+          </div>
+          <ul class="feature-card-list">
             {"".join(
-                f'''
-                <li class="pillar-point">
-                  <span class="point-num">{pt.number:02d}</span>
-                  <div class="point-body">
-                    <strong>{_esc(pt.title)}</strong>
-                    <p>{_esc(pt.description)}</p>
-                  </div>
-                </li>
-                '''
+                f"<li><strong>{_esc(pt.title)}:</strong> {_esc(pt.description)}</li>"
                 for pt in p.points
             )}
           </ul>
+          <div class="feature-card-tags">
+            {"".join(f'<span class="feature-card-tag">{_esc(tag)}</span>' for tag in pillar_tags.get(p.id, ()))}
+          </div>
         </article>
         """
         for p in listing.pillars
@@ -672,56 +690,103 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         </div>
 
         <div class="disclosure-grid">
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Owner-Principal Disclosure</div>
-            <h3 class="disclosure-title">Real Estate Licensing &amp; Ownership Disclosure</h3>
-            <div class="disclosure-body">
-              <p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Real Estate Licensing &amp; Ownership Disclosure</h3>
+              <span class="feature-card-badge">FL License #SL3651002</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
                 The property located at 207 Elk Avenue South, Fayetteville, TN is owned and operated directly by 207 ELK LLC. Shazia (Shaz) Perrone is a principal manager and equity owner of 207 ELK LLC and is leasing and managing this property directly as a principal owner under Tennessee statutory owner-exemption laws (T.C.A. § 62-13-104).
-              </p>
-              <p>
-                Shazia Perrone holds an active commercial real estate sales associate license in the State of Florida (Lic. #SL3651002), and is not acting as—nor is she—a licensed real estate broker or sales affiliate in the State of Tennessee. No licensed real estate brokerage, fiduciary representation, or agency relationship is established, offered, or implied through this website or leasing discussions. All prospective tenants are encouraged to retain independent legal, financial, and licensed commercial real estate advisory counsel.
-              </p>
+              </li>
+              <li>
+                Shazia Perrone holds an active commercial real estate sales associate license in the State of Florida (Lic. #SL3651002), and is not acting as—nor is she—a licensed real estate broker or sales affiliate in the State of Tennessee.
+              </li>
+              <li>
+                No licensed real estate brokerage, fiduciary representation, or agency relationship is established, offered, or implied through this website or leasing discussions. All prospective tenants are encouraged to retain independent legal, financial, and licensed commercial real estate advisory counsel.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Principal / Owner Direct Lease</span>
+              <span class="feature-card-tag">T.C.A. § 62-13-104</span>
+              <span class="feature-card-tag">Not Licensed in Tennessee</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Conceptual Advisory</div>
-            <h3 class="disclosure-title">Conceptual Renderings Disclaimer</h3>
-            <div class="disclosure-body">
-              <p>
-                All renovated exterior/interior renderings, architectural concepts, and before-and-after visualizations are for illustrative purposes only. Actual build-out, finishes, signage, and delivery condition are governed solely by an executed lease agreement and applicable municipal approvals.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Conceptual Renderings Disclaimer</h3>
+              <span class="feature-card-badge">Illustrative Only</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                All renovated exterior/interior renderings, architectural concepts, and before-and-after visualizations are for illustrative purposes only.
+              </li>
+              <li>
+                Actual build-out, finishes, signage, and delivery condition are governed solely by an executed lease agreement and applicable municipal approvals.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Conceptual Visualizations</span>
+              <span class="feature-card-tag">Governed by Executed Lease</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Spatial Verification</div>
-            <h3 class="disclosure-title">Approximate Measurements &amp; Errors/Omissions</h3>
-            <div class="disclosure-body">
-              <p>
-                All square footage figures (~20,256 GSF above-grade), room counts, floorplans, and parcel dimensions (Tract 2: 0.45 AC; 0.84 AC total campus) are approximate and subject to independent tenant verification. Information is deemed reliable but not guaranteed and is subject to change or withdrawal without notice.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Approximate Measurements &amp; Errors/Omissions</h3>
+              <span class="feature-card-badge">Spatial Verification</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                All square footage figures (~20,256 GSF above-grade), room counts, floorplans, and parcel dimensions (Tract 2: 0.45 AC; 0.84 AC total campus) are approximate and subject to independent tenant verification.
+              </li>
+              <li>
+                Information is deemed reliable but not guaranteed and is subject to change or withdrawal without notice.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">~20,256 GSF Above-Grade</span>
+              <span class="feature-card-tag">0.84 AC Two-Tract Campus</span>
+              <span class="feature-card-tag">Subject to Tenant Verification</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Infrastructure Condition</div>
-            <h3 class="disclosure-title">As-Is Clinical Infrastructure &amp; Tenant Compliance</h3>
-            <div class="disclosure-body">
-              <p>
-                Existing plumbing, wet walls, electrical systems, X-ray room shielding, and laboratory rough-ins are offered as-is, where-is. Specialty equipment installation, radiation shielding certification, medical gas, and all practice-specific healthcare licensing and inspections are the sole responsibility of the tenant.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">As-Is Clinical Infrastructure &amp; Tenant Compliance</h3>
+              <span class="feature-card-badge">As-Is, Where-Is</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                Existing plumbing, wet walls, electrical systems, X-ray room shielding, and laboratory rough-ins are offered as-is, where-is.
+              </li>
+              <li>
+                Specialty equipment installation, radiation shielding certification, medical gas, and all practice-specific healthcare licensing and inspections are the sole responsibility of the tenant.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">As-Is Utility Infrastructure</span>
+              <span class="feature-card-tag">Tenant Licensing &amp; Inspections</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Historical Context</div>
-            <h3 class="disclosure-title">No Affiliation with Former Tenant</h3>
-            <div class="disclosure-body">
-              <p>
-                207 ELK LLC is an independent property owner and is not affiliated with, endorsed by, or sponsored by Huntsville Hospital Health System or Lincoln Health. References to prior medical occupancy are provided strictly for historical context.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">No Affiliation with Former Tenant</h3>
+              <span class="feature-card-badge">Historical Context</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                207 ELK LLC is an independent property owner and is not affiliated with, endorsed by, or sponsored by Huntsville Hospital Health System or Lincoln Health.
+              </li>
+              <li>
+                References to prior medical occupancy are provided strictly for historical context.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Independent Owner (207 ELK LLC)</span>
+              <span class="feature-card-tag">No Health System Affiliation</span>
             </div>
           </article>
         </div>
