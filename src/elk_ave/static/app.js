@@ -345,8 +345,9 @@
       });
     });
 
-    const openFloorplanModal = () => {
-      const floor = data.floors.find((f) => f.level === state.activeFloorLevel);
+    const openFloorplanModal = (level) => {
+      const targetLevel = Number(level || state.activeFloorLevel);
+      const floor = data.floors.find((f) => f.level === targetLevel);
       if (!floor) return;
       openStandaloneLightbox(
         floor.floorplan_image,
@@ -355,8 +356,14 @@
       );
     };
 
-    if (zoomBtn) zoomBtn.addEventListener("click", openFloorplanModal);
-    if (canvasWrap) canvasWrap.addEventListener("click", openFloorplanModal);
+    document.querySelectorAll("[data-zoom-floor]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openFloorplanModal(el.getAttribute("data-zoom-floor"));
+      });
+    });
+
+    if (zoomBtn) zoomBtn.addEventListener("click", () => openFloorplanModal());
+    if (canvasWrap) canvasWrap.addEventListener("click", () => openFloorplanModal());
   }
 
   /* --------------------------------------------------------------------------
@@ -424,12 +431,10 @@
 
       // Update group section visibility
       groups.forEach((grp) => {
-        const grpType = grp.getAttribute("data-group-type");
-        const grpMatch = activeType === "all" || activeType === grpType;
         const hasVisibleCards = Array.from(
           grp.querySelectorAll("[data-gallery-item]")
         ).some((c) => c.style.display !== "none");
-        grp.style.display = grpMatch && hasVisibleCards ? "block" : "none";
+        grp.style.display = hasVisibleCards ? "block" : "none";
       });
     }
 

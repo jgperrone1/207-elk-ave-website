@@ -165,9 +165,8 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("Intact Infrastructure", html_output)
         self.assertIn("hero-address-bar", html_output)
         self.assertIn("Geographic Core for a Multi-County Regional Catchment", html_output)
-        self.assertIn("across five key property zones", html_output)
-        self.assertIn("Exam &amp; Procedure Suites", html_output)
-        self.assertIn("2nd Floor Conference &amp; Lounge", html_output)
+        self.assertNotIn('id="transformations"', html_output)
+        self.assertNotIn('href="#transformations"', html_output)
         self.assertIn("Executive &amp; Administrative", html_output)
         self.assertIn(
             "https://jgperrone1.github.io/207-elk-ave-website/src/elk_ave/static/assets/images/exterior_wellness_no_cafe.png",
@@ -185,23 +184,37 @@ class CatalogAndGeneralizationTests(unittest.TestCase):
         self.assertIn("not actual existing condition", html_output)
         self.assertIn("Executive Office Suite", html_output)
         self.assertIn("custom Hammary solid hardwood armoire", html_output)
-        self.assertIn("Previously empty office, actual renovated photo with furnishings", html_output)
+        self.assertIn("Renovations In Progress: (actual photos)", html_output)
+        self.assertIn("renovation-office-lvp-prep.jpg", html_output)
+        self.assertIn("renovation-office-lvp-installed.jpg", html_output)
+        self.assertIn("renovation-waiting-lounge-prep.jpg", html_output)
+        self.assertNotIn("Renovated Central Nurse Workstation", html_output)
+        self.assertNotIn("2nd Floor Executive Conference &amp; Staff Lounge", html_output)
         self.assertNotIn("this piece", html_output)
         self.assertIn("executive-office-furnished.jpg", html_output)
         self.assertIn("gallery-card-badge--conceptual", html_output)
-        self.assertIn("gallery-card-badge--actual", html_output)
+        self.assertNotIn("gallery-card-badge--actual", html_output)
+        self.assertNotIn("Actual Property Photographs (Existing Condition)", html_output)
+        self.assertNotIn("Existing Interior Photographs", html_output)
         self.assertIn("Conceptual Renovation", html_output)
         self.assertNotIn("Conceptual Concept", html_output)
         self.assertNotIn("gallery-type-tag", html_output)
-        self.assertIn("Actual Property Photographs (Existing Condition)", html_output)
-        self.assertIn("Conceptual Renovations (Illustrative Only)", html_output)
+        self.assertIn("Exterior &amp; Aerial Views", html_output)
+        self.assertIn("Actual Photos From Prior Tenant: HH Lincoln Health Primary Care", html_output)
+        self.assertIn("Architectural Renovation &amp; Modernization Concepts", html_output)
+        self.assertIn('<li><a href="#overview">Overview</a></li>\n          <li><a href="#gallery">Gallery</a></li>', html_output)
+        self.assertLess(html_output.index('id="gallery"'), html_output.index('id="specialties"'))
 
-        # Verify gallery conceptual segregation
-        actual_assets = [g for g in self.listing.gallery if not g.is_conceptual]
-        conceptual_assets = [g for g in self.listing.gallery if g.is_conceptual]
-        self.assertEqual(len(actual_assets), 14)
-        self.assertEqual(len(conceptual_assets), 6)
-        self.assertEqual(len(self.listing.gallery), 20)
+        # Verify gallery group segregation
+        exterior_assets = [g for g in self.listing.gallery if g.gallery_group == "exterior"]
+        prior_tenant_assets = [g for g in self.listing.gallery if g.gallery_group == "prior-tenant"]
+        in_progress_assets = [g for g in self.listing.gallery if g.gallery_group == "in-progress"]
+        renovation_assets = [g for g in self.listing.gallery if g.gallery_group == "renovations"]
+        self.assertEqual(len(exterior_assets), 4)
+        self.assertEqual(len(prior_tenant_assets), 4)
+        self.assertEqual(len(in_progress_assets), 4)
+        self.assertEqual(len(renovation_assets), 4)
+        self.assertEqual(len(self.listing.gallery), 16)
 
     def test_provenance_preserved_across_all_entities(self) -> None:
         for metric in self.listing.metrics:
@@ -303,7 +316,7 @@ class RendererAndServerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "dist"
             manifest = build_static_site(out_dir)
-            self.assertGreaterEqual(manifest["verified_asset_count"], 25)
+            self.assertGreaterEqual(manifest["verified_asset_count"], 24)
             self.assertTrue((out_dir / "index.html").is_file())
             self.assertTrue((out_dir / "styles.css").is_file())
             self.assertTrue((out_dir / "app.js").is_file())

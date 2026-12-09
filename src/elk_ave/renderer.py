@@ -128,29 +128,73 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         for idx, t in enumerate(listing.transformations)
     )
 
-    # Floor Explorer Default Level 1
-    first_floor = listing.floors[0]
-    floor_tabs_html = "\n".join(
-        f"""<button type="button" class="floor-tab-btn{' active' if idx == 0 else ''}" data-floor-level="{f.level}">{_esc(f.name)}</button>"""
-        for idx, f in enumerate(listing.floors)
-    )
-    first_floor_zones_html = "\n".join(
-        f"""
-        <article class="zone-card">
-          <div class="zone-card-header">
-            <h4 class="zone-title">{_esc(z.name)}</h4>
-            <span class="zone-badge">{_esc(z.room_count_label)}</span>
+    # Dual-Level Floorplan Blocks (Both floors visible simultaneously, full width)
+    def _render_floor_block(f: Any) -> str:
+        zones_html = "\n".join(
+            f"""
+            <article class="zone-card">
+              <div class="zone-card-header">
+                <h4 class="zone-title">{_esc(z.name)}</h4>
+                <span class="zone-badge">{_esc(z.room_count_label)}</span>
+              </div>
+              <ul class="zone-highlights">
+                {"".join(f"<li>{_esc(h)}</li>" for h in z.highlights)}
+              </ul>
+              <div class="infra-tags">
+                {"".join(f'<span class="infra-tag">{_esc(u)}</span>' for u in z.ideal_uses)}
+              </div>
+            </article>
+            """
+            for z in f.zones
+        )
+        restroom_lbl = "Ground-Floor Restrooms" if f.level == 1 else "Upper-Level Restrooms"
+        return f"""
+        <div class="floor-block" data-floor-level="{f.level}">
+          <div class="floorplan-full-wrap">
+            <div class="floorplan-card">
+              <div class="floorplan-toolbar">
+                <div>
+                  <strong style="font-size: 1.15rem;">{_esc(f.name)}</strong>
+                  <div style="font-size: 0.85rem; color: #4b5c63;">{_esc(f.tagline)}</div>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm floorplan-zoom-btn" data-zoom-floor="{f.level}" style="color:#11191c; background:#f3f7f6;">
+                  🔍 Fullscreen Schematic
+                </button>
+              </div>
+
+              <div class="floorplan-canvas" data-zoom-floor="{f.level}" title="Click to enlarge architectural schematic">
+                <img src="{_esc(_asset(f.floorplan_image))}" alt="{_esc(f.name)} Architectural Floorplan" />
+              </div>
+
+              <p style="font-size: 0.9rem; color: #3f4f56; margin-top: 1rem;">
+                {_esc(f.summary)}
+              </p>
+
+              <div class="floor-stats-strip">
+                <div>
+                  <div class="floor-stat-num">{f.exam_and_clinical_rooms}+</div>
+                  <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">{f.procedure_rooms}</div>
+                  <div class="floor-stat-lbl">Procedure Suites</div>
+                </div>
+                <div>
+                  <div class="floor-stat-num">{f.restrooms}</div>
+                  <div class="floor-stat-lbl">{restroom_lbl}</div>
+                  <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <ul class="zone-highlights">
-            {"".join(f"<li>{_esc(h)}</li>" for h in z.highlights)}
-          </ul>
-          <div class="infra-tags">
-            {"".join(f'<span class="infra-tag">{_esc(u)}</span>' for u in z.ideal_uses)}
+
+          <div class="zone-cards-stack">
+            {zones_html}
           </div>
-        </article>
+        </div>
         """
-        for z in first_floor.zones
-    )
+
+    floors_html = "\n".join(_render_floor_block(f) for f in listing.floors)
 
     # Calculator Specialty Options
     calc_options_html = "\n".join(
@@ -159,26 +203,44 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
     )
 
     # Strategic Pillars (21 Generalized Points)
+    pillar_badges = {
+        "turnkey-clinical": "Clinical Infrastructure",
+        "parking-location": "Parking & Access",
+        "partnership-vision": "Ownership Heritage",
+    }
+    pillar_tags = {
+        "turnkey-clinical": (
+            "35+ Wet-Wall Clinical Rooms",
+            "12–18 Months Faster Delivery",
+            "Dual Elevator-Connected Levels",
+        ),
+        "parking-location": (
+            "~0.5-Acre Dedicated Lot (Tract 2)",
+            "Downtown Square Walkability",
+            "US-64 / US-231 / US-431 Crossroads",
+        ),
+        "partnership-vision": (
+            "Established Medical Landmark",
+            "Flexible NNN Lease Frameworks",
+            "Local Incentive Assistance",
+        ),
+    }
     pillars_html = "\n".join(
         f"""
-        <article class="pillar-card">
-          <div class="pillar-subtitle">{_esc(p.subtitle)}</div>
-          <h3 class="pillar-title">{_esc(p.title)}</h3>
-          <p style="font-size: 0.92rem; color: var(--text-secondary);">{_esc(p.summary)}</p>
-          <ul class="pillar-points">
+        <article class="pillar-card feature-stack-card">
+          <div class="feature-card-header">
+            <h3 class="feature-card-title">{_esc(p.title)}</h3>
+            <span class="feature-card-badge">{_esc(pillar_badges.get(p.id, p.subtitle))}</span>
+          </div>
+          <ul class="feature-card-list">
             {"".join(
-                f'''
-                <li class="pillar-point">
-                  <span class="point-num">{pt.number:02d}</span>
-                  <div class="point-body">
-                    <strong>{_esc(pt.title)}</strong>
-                    <p>{_esc(pt.description)}</p>
-                  </div>
-                </li>
-                '''
+                f"<li><strong>{_esc(pt.title)}:</strong> {_esc(pt.description)}</li>"
                 for pt in p.points
             )}
           </ul>
+          <div class="feature-card-tags">
+            {"".join(f'<span class="feature-card-tag">{_esc(tag)}</span>' for tag in pillar_tags.get(p.id, ()))}
+          </div>
         </article>
         """
         for p in listing.pillars
@@ -193,13 +255,14 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
 
     def _render_gallery_card(g: GalleryAsset) -> str:
         type_class = "conceptual" if g.is_conceptual else "actual"
-        type_label = g.badge_label or ("Conceptual Renovation" if g.is_conceptual else "Actual Photo")
+        badge_html = (
+            '\n            <span class="gallery-card-badge gallery-card-badge--conceptual">Conceptual Renovation</span>'
+            if g.is_conceptual
+            else ""
+        )
         return f"""
         <article class="gallery-item" data-gallery-item="{_esc(g.id)}" data-item-category="{_esc(g.category)}" data-item-type="{type_class}">
-          <div class="gallery-thumb">
-            <span class="gallery-card-badge gallery-card-badge--{type_class}">
-              {_esc(type_label)}
-            </span>
+          <div class="gallery-thumb">{badge_html}
             <img src="{_esc(_asset(g.image_path))}" alt="{_esc(g.title)}" loading="lazy" />
           </div>
           <div class="gallery-meta">
@@ -210,8 +273,10 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         </article>
         """
 
-    actual_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if not g.is_conceptual)
-    conceptual_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.is_conceptual)
+    exterior_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "exterior")
+    prior_tenant_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "prior-tenant")
+    in_progress_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "in-progress")
+    renovations_gallery_cards = "\n".join(_render_gallery_card(g) for g in listing.gallery if g.gallery_group == "renovations")
     actual_count = sum(1 for g in listing.gallery if not g.is_conceptual)
     conceptual_count = sum(1 for g in listing.gallery if g.is_conceptual)
 
@@ -246,12 +311,11 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       <nav id="primary-navigation" class="header-nav" aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#overview">Overview</a></li>
+          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#specialties">Specialties</a></li>
-          <li><a href="#transformations">Renovations</a></li>
           <li><a href="#floorplans">Floorplans</a></li>
           <li><a href="#advantages">Advantages</a></li>
           <li><a href="#location">Parking</a></li>
-          <li><a href="#gallery">Gallery</a></li>
           <li><a href="#disclosures" class="nav-disclosure-link">Disclosures</a></li>
         </ul>
       </nav>
@@ -373,8 +437,101 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       </div>
     </section>
 
+    <!-- Filterable High-Resolution Property Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Media Gallery</span>
+          <h2 class="section-title">Property &amp; Campus Gallery</h2>
+          <p class="section-subtitle">
+            Explore authentic property photographs of 207 Elk Ave S alongside conceptual architectural renovation concepts. Click any card to inspect in fullscreen.
+          </p>
+        </div>
+
+        <div class="gallery-controls-bar">
+          <div class="gallery-segment-control" role="group" aria-label="Photo Type Selector">
+            <button type="button" class="gallery-segment-btn active" data-gallery-type="all">
+              All Views ({len(listing.gallery)})
+            </button>
+            <button type="button" class="gallery-segment-btn" data-gallery-type="actual">
+              <span class="segment-indicator segment-indicator--actual"></span>
+              Actual Property Photos ({actual_count})
+            </button>
+            <button type="button" class="gallery-segment-btn" data-gallery-type="conceptual">
+              <span class="segment-indicator segment-indicator--conceptual"></span>
+              Conceptual Renovations ({conceptual_count})
+            </button>
+          </div>
+
+          <div class="gallery-filters" role="group" aria-label="Gallery Category Filter">
+            {gallery_filters_html}
+          </div>
+        </div>
+
+        <div class="gallery-groups-container">
+          <!-- Exterior & Aerial Views Section -->
+          <div class="gallery-group" id="gallery-exterior-group" data-group-type="exterior">
+            <div class="gallery-group-header">
+              <h3 class="gallery-group-title">Exterior &amp; Aerial Views</h3>
+              <p class="gallery-group-desc">
+                Street-level exterior, drone aerial frontage, and certified boundary views of Tract 1 (0.39 AC) and Tract 2 (0.45 AC).
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-exterior-grid">
+              {exterior_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Prior Tenant Actual Interior Photos Section -->
+          <div class="gallery-group" id="gallery-prior-tenant-group" data-group-type="prior-tenant">
+            <div class="gallery-group-header">
+              <h3 class="gallery-group-title">Actual Photos From Prior Tenant: HH Lincoln Health Primary Care</h3>
+              <p class="gallery-group-desc">
+                Actual interior photographs showing the commercial elevator lobby, primary and second-floor waiting lounges, and administrative intake suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-prior-tenant-grid">
+              {prior_tenant_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Renovations In Progress Section -->
+          <div class="gallery-group" id="gallery-in-progress-group" data-group-type="in-progress">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--actual">
+                ● Actual Renovation Photos
+              </div>
+              <h3 class="gallery-group-title">Renovations In Progress: (actual photos)</h3>
+              <p class="gallery-group-desc">
+                Current on-site photographs documenting active interior painting, luxury vinyl plank (LVP) flooring installation, and the refreshed Executive Office Suite.
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-in-progress-grid">
+              {in_progress_gallery_cards}
+            </div>
+          </div>
+
+          <!-- Architectural Renovation & Modernization Concepts Section -->
+          <div class="gallery-group" id="gallery-renovations-group" data-group-type="renovations">
+            <div class="gallery-group-header">
+              <div class="gallery-group-pill gallery-group-pill--conceptual">
+                ✦ Conceptual Renovations (Illustrative Only)
+              </div>
+              <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
+              <p class="gallery-group-desc">
+                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and finish upgrades across exterior and patient care spaces (actual delivery condition governed by lease terms).
+              </p>
+            </div>
+            <div class="gallery-grid" id="gallery-renovations-grid">
+              {renovations_gallery_cards}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Specialty Fit Explorer -->
-    <section id="specialties" class="section">
+    <section id="specialties" class="section section--alt">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Clinical Adaptability</span>
@@ -424,127 +581,19 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       </div>
     </section>
 
-    <!-- Interactive Before / After Transformation Studio -->
-    <section id="transformations" class="section section--dark">
+    <!-- Dual-Level Architectural Floorplans -->
+    <section id="floorplans" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Renovation Concepts</span>
-          <h2 class="section-title">Before &amp; After Architectural Concepts</h2>
+          <span class="eyebrow">Floorplans</span>
+          <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplans</h2>
           <p class="section-subtitle">
-            Drag the interactive split-screen slider across five key property zones to see how cosmetic
-            millwork, lighting, and flooring upgrades transform the intact clinical footprint.
+            Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
           </p>
         </div>
 
-        <div class="studio-tabs" role="tablist" aria-label="Transformation Spaces">
-          {studio_tabs_html}
-        </div>
-
-        <div class="studio-layout">
-          <div class="comparison-viewer">
-            <span class="comparison-badge comparison-badge--before" id="studio-before-badge">
-              {_esc(first_tr.before_label)}
-            </span>
-            <span class="comparison-badge comparison-badge--after" id="studio-after-badge">
-              {_esc(first_tr.after_label)}
-            </span>
-
-            <div class="comparison-layer comparison-after">
-              <img id="studio-after-img" src="{_esc(_asset(first_tr.after_image))}" alt="{_esc(first_tr.after_label)}" />
-            </div>
-            <div class="comparison-layer comparison-before" id="studio-before-layer">
-              <img id="studio-before-img" src="{_esc(_asset(first_tr.before_image))}" alt="{_esc(first_tr.before_label)}" />
-            </div>
-
-            <div class="comparison-handle" id="studio-handle">
-              <div class="comparison-knob">↔</div>
-            </div>
-
-            <input
-              type="range"
-              id="studio-range"
-              class="comparison-range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Before and after image comparison slider"
-            />
-          </div>
-
-          <div class="studio-details">
-            <div class="studio-subtitle" id="studio-subtitle">{_esc(first_tr.subtitle)}</div>
-            <h3 class="studio-title" id="studio-title">{_esc(first_tr.title)}</h3>
-            <p class="studio-desc" id="studio-desc">{_esc(first_tr.description)}</p>
-            <div class="studio-clinical-box" id="studio-clinical">
-              {_esc(first_tr.clinical_value)}
-            </div>
-            <div class="studio-preset-row">
-              <button type="button" class="studio-tab" data-slider-pos="100">Show Existing (100%)</button>
-              <button type="button" class="studio-tab" data-slider-pos="50">50/50 Split</button>
-              <button type="button" class="studio-tab" data-slider-pos="0">Show Renovated (100%)</button>
-              <button type="button" class="studio-tab" id="studio-alt-btn">View {_esc(first_tr.alt_label or 'Alternate')}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Dual-Level Architectural Floorplan Explorer -->
-    <section id="floorplans" class="section">
-      <div class="container">
-        <div class="floor-switcher-bar">
-          <div>
-            <span class="eyebrow">Floorplans</span>
-            <h2 class="section-title" style="margin-bottom: 0.25rem;">Dual-Level Floorplan Explorer</h2>
-            <p class="section-subtitle">
-              Lease flexible clinical suites, the Ground Floor (~12,874 GSF), the Upper Level (~7,382 GSF), or combine both elevator-connected levels (~20,256 GSF) into a custom medical campus.
-            </p>
-          </div>
-          <div class="floor-tabs" role="tablist" aria-label="Building Floor Selector">
-            {floor_tabs_html}
-          </div>
-        </div>
-
-        <div class="floor-explorer-grid">
-          <div class="floorplan-card">
-            <div class="floorplan-toolbar">
-              <div>
-                <strong id="floorplan-name" style="font-size: 1.1rem;">{_esc(first_floor.name)}</strong>
-                <div id="floorplan-tagline" style="font-size: 0.82rem; color: #4b5c63;">{_esc(first_floor.tagline)}</div>
-              </div>
-              <button type="button" id="floorplan-zoom-btn" class="btn btn--secondary btn--sm" style="color:#11191c; background:#f3f7f6;">
-                🔍 Fullscreen Schematic
-              </button>
-            </div>
-
-            <div class="floorplan-canvas" id="floorplan-canvas-wrap" title="Click to enlarge architectural schematic">
-              <img id="floorplan-img" src="{_esc(_asset(first_floor.floorplan_image))}" alt="{_esc(first_floor.name)} Floorplan" />
-            </div>
-
-            <p id="floorplan-summary" style="font-size: 0.88rem; color: #3f4f56; margin-top: 1rem;">
-              {_esc(first_floor.summary)}
-            </p>
-
-            <div class="floor-stats-strip">
-              <div>
-                <div class="floor-stat-num" id="floor-stat-exam">{first_floor.exam_and_clinical_rooms}+</div>
-                <div class="floor-stat-lbl">Plumbed Exam Rooms</div>
-              </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-proc">{first_floor.procedure_rooms}</div>
-                <div class="floor-stat-lbl">Procedure Suites</div>
-              </div>
-              <div>
-                <div class="floor-stat-num" id="floor-stat-rest">{first_floor.restrooms}</div>
-                <div class="floor-stat-lbl" id="floor-stat-rest-lbl">Ground-Floor Restrooms</div>
-                <div class="floor-stat-sub" style="font-size:0.75rem; color:var(--text-muted);">ADA-Accessible Restroom Facilities</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="zone-cards-stack" id="floor-zones-container">
-            {first_floor_zones_html}
-          </div>
+        <div class="floors-stack">
+          {floors_html}
         </div>
       </div>
     </section>
@@ -629,73 +678,6 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
       </div>
     </section>
 
-    <!-- Filterable High-Resolution Property Gallery -->
-    <section id="gallery" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Media Gallery</span>
-          <h2 class="section-title">Property &amp; Campus Gallery</h2>
-          <p class="section-subtitle">
-            Explore authentic property photographs of 207 Elk Ave S alongside conceptual architectural renovation concepts. Click any card to inspect in fullscreen.
-          </p>
-        </div>
-
-        <div class="gallery-controls-bar">
-          <div class="gallery-segment-control" role="group" aria-label="Photo Type Selector">
-            <button type="button" class="gallery-segment-btn active" data-gallery-type="all">
-              All Views ({len(listing.gallery)})
-            </button>
-            <button type="button" class="gallery-segment-btn" data-gallery-type="actual">
-              <span class="segment-indicator segment-indicator--actual"></span>
-              Actual Property Photos ({actual_count})
-            </button>
-            <button type="button" class="gallery-segment-btn" data-gallery-type="conceptual">
-              <span class="segment-indicator segment-indicator--conceptual"></span>
-              Conceptual Renovations ({conceptual_count})
-            </button>
-          </div>
-
-          <div class="gallery-filters" role="group" aria-label="Gallery Category Filter">
-            {gallery_filters_html}
-          </div>
-        </div>
-
-        <div class="gallery-groups-container">
-          <!-- Actual Property Photographs Section -->
-          <div class="gallery-group" id="gallery-actual-group" data-group-type="actual">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--actual">
-                ● Actual Property Photographs (Existing Condition)
-              </div>
-              <h3 class="gallery-group-title">Authentic Interior, Exterior, Aerial &amp; Campus Views</h3>
-              <p class="gallery-group-desc">
-                Current photography showing the intact clinical exam suites, furnished executive offices, commercial elevator lobby, waiting rooms, campus streetscape, and certified boundary surveys.
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-actual-grid">
-              {actual_gallery_cards}
-            </div>
-          </div>
-
-          <!-- Conceptual Renovations Section -->
-          <div class="gallery-group" id="gallery-conceptual-group" data-group-type="conceptual">
-            <div class="gallery-group-header">
-              <div class="gallery-group-pill gallery-group-pill--conceptual">
-                ✦ Conceptual Renovations (Illustrative Only)
-              </div>
-              <h3 class="gallery-group-title">Architectural Renovation &amp; Modernization Concepts</h3>
-              <p class="gallery-group-desc">
-                Conceptual renderings showing potential cosmetic millwork, lighting, flooring, and care-team station upgrades across patient care suites (actual delivery condition governed by lease terms).
-              </p>
-            </div>
-            <div class="gallery-grid" id="gallery-conceptual-grid">
-              {conceptual_gallery_cards}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Prominent Disclosure & Disclaimer Section -->
     <section id="disclosures" class="section section--alt">
       <div class="container">
@@ -708,56 +690,103 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
         </div>
 
         <div class="disclosure-grid">
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Owner-Principal Disclosure</div>
-            <h3 class="disclosure-title">Real Estate Licensing &amp; Ownership Disclosure</h3>
-            <div class="disclosure-body">
-              <p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Real Estate Licensing &amp; Ownership Disclosure</h3>
+              <span class="feature-card-badge">FL License #SL3651002</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
                 The property located at 207 Elk Avenue South, Fayetteville, TN is owned and operated directly by 207 ELK LLC. Shazia (Shaz) Perrone is a principal manager and equity owner of 207 ELK LLC and is leasing and managing this property directly as a principal owner under Tennessee statutory owner-exemption laws (T.C.A. § 62-13-104).
-              </p>
-              <p>
-                Shazia Perrone holds an active commercial real estate sales associate license in the State of Florida (Lic. #SL3651002), and is not acting as—nor is she—a licensed real estate broker or sales affiliate in the State of Tennessee. No licensed real estate brokerage, fiduciary representation, or agency relationship is established, offered, or implied through this website or leasing discussions. All prospective tenants are encouraged to retain independent legal, financial, and licensed commercial real estate advisory counsel.
-              </p>
+              </li>
+              <li>
+                Shazia Perrone holds an active commercial real estate sales associate license in the State of Florida (Lic. #SL3651002), and is not acting as—nor is she—a licensed real estate broker or sales affiliate in the State of Tennessee.
+              </li>
+              <li>
+                No licensed real estate brokerage, fiduciary representation, or agency relationship is established, offered, or implied through this website or leasing discussions. All prospective tenants are encouraged to retain independent legal, financial, and licensed commercial real estate advisory counsel.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Principal / Owner Direct Lease</span>
+              <span class="feature-card-tag">T.C.A. § 62-13-104</span>
+              <span class="feature-card-tag">Not Licensed in Tennessee</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Conceptual Advisory</div>
-            <h3 class="disclosure-title">Conceptual Renderings Disclaimer</h3>
-            <div class="disclosure-body">
-              <p>
-                All renovated exterior/interior renderings, architectural concepts, and before-and-after visualizations are for illustrative purposes only. Actual build-out, finishes, signage, and delivery condition are governed solely by an executed lease agreement and applicable municipal approvals.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Conceptual Renderings Disclaimer</h3>
+              <span class="feature-card-badge">Illustrative Only</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                All renovated exterior/interior renderings, architectural concepts, and before-and-after visualizations are for illustrative purposes only.
+              </li>
+              <li>
+                Actual build-out, finishes, signage, and delivery condition are governed solely by an executed lease agreement and applicable municipal approvals.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Conceptual Visualizations</span>
+              <span class="feature-card-tag">Governed by Executed Lease</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Spatial Verification</div>
-            <h3 class="disclosure-title">Approximate Measurements &amp; Errors/Omissions</h3>
-            <div class="disclosure-body">
-              <p>
-                All square footage figures (~20,256 GSF above-grade), room counts, floorplans, and parcel dimensions (Tract 2: 0.45 AC; 0.84 AC total campus) are approximate and subject to independent tenant verification. Information is deemed reliable but not guaranteed and is subject to change or withdrawal without notice.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">Approximate Measurements &amp; Errors/Omissions</h3>
+              <span class="feature-card-badge">Spatial Verification</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                All square footage figures (~20,256 GSF above-grade), room counts, floorplans, and parcel dimensions (Tract 2: 0.45 AC; 0.84 AC total campus) are approximate and subject to independent tenant verification.
+              </li>
+              <li>
+                Information is deemed reliable but not guaranteed and is subject to change or withdrawal without notice.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">~20,256 GSF Above-Grade</span>
+              <span class="feature-card-tag">0.84 AC Two-Tract Campus</span>
+              <span class="feature-card-tag">Subject to Tenant Verification</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Infrastructure Condition</div>
-            <h3 class="disclosure-title">As-Is Clinical Infrastructure &amp; Tenant Compliance</h3>
-            <div class="disclosure-body">
-              <p>
-                Existing plumbing, wet walls, electrical systems, X-ray room shielding, and laboratory rough-ins are offered as-is, where-is. Specialty equipment installation, radiation shielding certification, medical gas, and all practice-specific healthcare licensing and inspections are the sole responsibility of the tenant.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">As-Is Clinical Infrastructure &amp; Tenant Compliance</h3>
+              <span class="feature-card-badge">As-Is, Where-Is</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                Existing plumbing, wet walls, electrical systems, X-ray room shielding, and laboratory rough-ins are offered as-is, where-is.
+              </li>
+              <li>
+                Specialty equipment installation, radiation shielding certification, medical gas, and all practice-specific healthcare licensing and inspections are the sole responsibility of the tenant.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">As-Is Utility Infrastructure</span>
+              <span class="feature-card-tag">Tenant Licensing &amp; Inspections</span>
             </div>
           </article>
 
-          <article class="disclosure-card">
-            <div class="disclosure-badge">Historical Context</div>
-            <h3 class="disclosure-title">No Affiliation with Former Tenant</h3>
-            <div class="disclosure-body">
-              <p>
-                207 ELK LLC is an independent property owner and is not affiliated with, endorsed by, or sponsored by Huntsville Hospital Health System or Lincoln Health. References to prior medical occupancy are provided strictly for historical context.
-              </p>
+          <article class="disclosure-card feature-stack-card">
+            <div class="feature-card-header">
+              <h3 class="feature-card-title">No Affiliation with Former Tenant</h3>
+              <span class="feature-card-badge">Historical Context</span>
+            </div>
+            <ul class="feature-card-list">
+              <li>
+                207 ELK LLC is an independent property owner and is not affiliated with, endorsed by, or sponsored by Huntsville Hospital Health System or Lincoln Health.
+              </li>
+              <li>
+                References to prior medical occupancy are provided strictly for historical context.
+              </li>
+            </ul>
+            <div class="feature-card-tags">
+              <span class="feature-card-tag">Independent Owner (207 ELK LLC)</span>
+              <span class="feature-card-tag">No Health System Affiliation</span>
             </div>
           </article>
         </div>
