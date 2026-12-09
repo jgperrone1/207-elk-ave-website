@@ -1573,18 +1573,17 @@ textarea {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
   padding: 0 clamp(0.75rem, 2vw, 2rem);
 }
 
 .pillar-card {
+  width: 100%;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
+  padding: clamp(1.25rem, 2vw, 2rem);
+  box-shadow: var(--shadow-md);
 }
 
 .pillar-title {
@@ -2050,19 +2049,18 @@ textarea {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
   padding: 0 clamp(0.75rem, 2vw, 2rem);
 }
 
 .disclosure-card {
+  width: 100%;
   background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-left: 4px solid var(--accent-primary);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  box-shadow: var(--shadow-sm);
+  padding: clamp(1.25rem, 2vw, 2rem);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
