@@ -587,10 +587,10 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
           <span class="eyebrow">Strategic Advantages</span>
           <h2 class="section-title">Key Strategic Advantages</h2>
         </div>
-      </div>
 
-      <div class="pillars-grid">
-        {pillars_html}
+        <div class="pillars-grid">
+          {pillars_html}
+        </div>
       </div>
     </section>
 
@@ -670,9 +670,8 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
             Mandatory disclosures, statutory notices, and property disclaimers for prospective commercial tenants.
           </p>
         </div>
-      </div>
 
-      <div class="disclosure-grid">
+        <div class="disclosure-grid">
           <article class="disclosure-card">
             <div class="disclosure-badge">Owner-Principal Disclosure</div>
             <h3 class="disclosure-title">Real Estate Licensing &amp; Ownership Disclosure</h3>
@@ -725,6 +724,7 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
               </p>
             </div>
           </article>
+        </div>
       </div>
     </section>
 
