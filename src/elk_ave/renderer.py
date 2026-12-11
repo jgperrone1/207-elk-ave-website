@@ -365,6 +365,7 @@ def render_index_html(listing: PropertyListing, asset_prefix: str = "") -> str:
 
             <div class="hero-cta-row">
               <a href="#floorplans" class="btn btn--primary">Explore Interactive Floorplans</a>
+              <a href="207-Elk-Ave-S-Leasing-Brochure.pdf" class="btn btn--secondary" target="_blank" rel="noopener noreferrer" download>Download Leasing Brochure (PDF)</a>
               <a href="#contact" class="btn btn--secondary">Contact For Info</a>
             </div>
 
